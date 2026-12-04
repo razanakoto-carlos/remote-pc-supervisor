@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistance à distance — Supervision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="muted"><a id="back" href="/index.html">← Poste</a></div>
+        <h1>Assistance à distance : <span id="agent-name"></span></h1>
+      </div>
+    </div>
+
+    <div class="panel" id="request-panel">
+      <h2>Demander l'accès à l'écran</h2>
+      <p class="muted">L'utilisateur du poste doit accepter la demande. Il choisit d'autoriser ou non le contrôle
+        de la souris et du clavier, et peut interrompre la session à tout moment.</p>
+      <form class="form-row" id="request-form">
+        <div>
+          <label for="reason">Motif de l'intervention (enregistré dans le journal)</label>
+          <input id="reason" maxlength="200" minlength="3" required placeholder="Ex. : imprimante introuvable, ticket #1234">
+        </div>
+        <button class="btn" type="submit" id="btn-request">Envoyer la demande</button>
+      </form>
+    </div>
+
+    <div class="remote-bar hidden" id="bar">
+      <span id="status"></span>
+      <span id="control-badge"></span>
+      <span class="muted grow" id="stats"></span>
+      <button class="btn secondary small" id="btn-fullscreen">Plein écran</button>
+      <button class="btn danger small" id="btn-stop">Terminer la session</button>
+    </div>
+
+    <div id="msg" class="alert hidden"></div>
+
+    <div class="screen hidden" id="screen">
+      <div class="placeholder" id="placeholder">En attente de l'acceptation par l'utilisateur…</div>
+      <canvas id="canvas" tabindex="0" class="hidden"></canvas>
+    </div>
+    <p class="muted" id="hint"></p>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/remote.js"></script>
+</body>
+</html>

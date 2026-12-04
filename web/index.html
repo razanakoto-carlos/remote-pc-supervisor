@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postes — Supervision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Postes du réseau</h1>
+        <div class="muted">État mis à jour en temps réel par les heartbeats des agents.</div>
+      </div>
+      <input id="filter" placeholder="Filtrer (nom, IP, utilisateur…)" class="filter-input">
+    </div>
+
+    <div class="grid cols-4" id="stats">
+      <div class="stat"><div class="label">Postes enregistrés</div><div class="value" id="st-total">–</div></div>
+      <div class="stat ok"><div class="label">En ligne</div><div class="value" id="st-online">–</div></div>
+      <div class="stat off"><div class="label">Hors ligne</div><div class="value" id="st-offline">–</div></div>
+      <div class="stat warn"><div class="label">Assistances en cours</div><div class="value" id="st-sessions">–</div></div>
+    </div>
+
+    <div class="panel" id="agents-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>État</th><th>Poste</th><th>Nom d'hôte</th><th>Adresse IP</th><th>Système</th>
+              <th>Utilisateur</th><th>CPU</th><th>RAM utilisée</th><th>Disque libre (/)</th><th>Dernier contact</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="agents"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

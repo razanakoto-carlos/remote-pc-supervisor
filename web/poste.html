@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poste — Supervision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="muted"><a href="/index.html">← Postes</a></div>
+        <h1 id="title">Poste</h1>
+        <div id="state"></div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary hidden" id="btn-diag">Lancer un diagnostic</button>
+        <a class="btn hidden" id="btn-remote" href="#">Assistance à distance</a>
+      </div>
+    </div>
+
+    <div id="msg" class="alert hidden"></div>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <h2>Identification</h2>
+        <dl class="kv" id="ident"></dl>
+      </div>
+      <div class="panel">
+        <h2>Dernières mesures (heartbeat)</h2>
+        <dl class="kv" id="live"></dl>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="page-head">
+        <h2>Diagnostic système</h2>
+        <span class="muted" id="diag-date"></span>
+      </div>
+      <div id="diag" class="muted">Aucun diagnostic pour l'instant. Cliquez sur « Lancer un diagnostic ».</div>
+    </div>
+
+    <div class="panel hidden" id="history-panel">
+      <h2>Historique des interventions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Type</th><th>Administrateur</th><th>Demande</th><th>Début</th><th>Fin</th><th>Statut</th><th>Motif de fin</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/diag.js"></script>
+  <script src="/js/poste.js"></script>
+</body>
+</html>

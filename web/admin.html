@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — Supervision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Administration</h1>
+        <div class="muted">Comptes, enrôlement des postes et journal d'audit.</div>
+      </div>
+    </div>
+    <div id="msg" class="alert hidden"></div>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <h2>Enrôler un poste</h2>
+        <form class="form-row" id="agent-form">
+          <div><label for="agent-id">Identifiant du poste</label><input id="agent-id" required pattern="[A-Za-z0-9._\-]{1,63}" placeholder="ex. compta-pc03"></div>
+          <button class="btn" type="submit">Générer le jeton</button>
+        </form>
+        <div id="token-out" class="hidden">
+          <p>Jeton de l'agent — <strong>affiché une seule fois</strong>, à copier dans <span class="mono">agent.conf</span> :</p>
+          <div class="token-box" id="token-box"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Créer un compte</h2>
+        <form id="admin-form">
+          <div class="form-row">
+            <div><label for="new-login">Identifiant</label><input id="new-login" required pattern="[A-Za-z0-9._\-]{1,63}"></div>
+            <div>
+              <label for="new-role">Rôle</label>
+              <select id="new-role">
+                <option value="observateur">observateur (lecture)</option>
+                <option value="technicien" selected>technicien (diagnostic + assistance)</option>
+                <option value="admin">admin (gestion)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div><label for="new-pwd">Mot de passe (10 caractères min.)</label><input id="new-pwd" type="password" minlength="10" required autocomplete="new-password"></div>
+            <button class="btn" type="submit">Créer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Postes enregistrés</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Poste</th><th>Nom d'hôte</th><th>IP</th><th>Enrôlé le</th><th>Dernier contact</th><th>État</th><th></th></tr></thead>
+          <tbody id="agents"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Comptes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Identifiant</th><th>Rôle</th><th>Créé le</th><th>Dernière connexion</th><th>État</th><th></th></tr></thead>
+          <tbody id="admins"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Mon mot de passe</h2>
+      <form class="form-row" id="pwd-form">
+        <div><label for="old-pwd">Actuel</label><input id="old-pwd" type="password" required autocomplete="current-password"></div>
+        <div><label for="new-pwd2">Nouveau (10 caractères min.)</label><input id="new-pwd2" type="password" minlength="10" required autocomplete="new-password"></div>
+        <button class="btn secondary" type="submit">Changer</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Journal d'audit (200 derniers événements)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Acteur</th><th>Action</th><th>Cible</th><th>Détail</th></tr></thead>
+          <tbody id="audit"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
