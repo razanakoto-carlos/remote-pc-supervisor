@@ -1,0 +1,21 @@
+# Configuration d'un agent (copier en config/agent.conf puis compléter).
+# agent_id et token sont fournis lors de l'enrôlement :
+#   ./bin/server --add-agent <id>     ou   page Administration de l'interface web
+
+server_host = 127.0.0.1
+server_port = 5000
+# Nom ou IP attendu dans le certificat du serveur (par défaut : server_host)
+# server_name = supervision.lan
+
+# Autorité de certification du projet (copiée depuis le serveur)
+ca = certs/ca.crt
+
+agent_id = poste-01
+token    = A_REMPLACER
+
+# Session d'assistance
+fps          = 8     # images par seconde au maximum
+jpeg_quality = 70    # 10..95
+
+# Interface de consentement : auto (GTK si possible), gtk ou tty
+ui = auto
