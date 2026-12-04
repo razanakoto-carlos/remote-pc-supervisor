@@ -1,0 +1,10 @@
+# Produits de compilation
+build/
+bin/
+build-win/
+# Paquets Windows (contiennent le jeton secret du poste)
+dist/
+# Données et secrets locaux
+data/
+certs/
+config/agent.conf
