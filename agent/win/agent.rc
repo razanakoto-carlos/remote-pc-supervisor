@@ -1,0 +1,4 @@
+// Ressources de agent.exe (compilées par x86_64-w64-mingw32-windres).
+#include <winuser.h>
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "agent.manifest"
